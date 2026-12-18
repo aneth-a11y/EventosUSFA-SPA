@@ -26,7 +26,9 @@ async function loadEvents() {
 
   try {
     const data = await getEvents();
-    events.value = Array.isArray(data) ? data : (data.data || []);
+    events.value = Array.isArray(data)
+  ? data
+  : (data.value || data.data || []);
   } catch (err) {
     error.value = 'No se pudieron cargar los eventos. Comprueba que Laravel esté funcionando.';
   } finally {

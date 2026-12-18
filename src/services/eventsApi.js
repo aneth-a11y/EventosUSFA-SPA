@@ -1,5 +1,5 @@
 
-const API_URL = 'http://127.0.0.1:8000/api/events';
+const API_URL = 'https://eventosusfa-api-r4ha.onrender.com/api/events';
 
 // Listar eventos
 export async function getEvents() {

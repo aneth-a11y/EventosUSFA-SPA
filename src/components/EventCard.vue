@@ -5,7 +5,28 @@ defineProps({
     type: Object,
     required: true
   }
-});
+})
+function formatDate(date) {
+  if (!date) return 'Sin fecha';
+
+  return new Date(date).toLocaleDateString('es-BO', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC'
+  });
+}
+
+function formatTime(date) {
+  if (!date) return 'Sin hora';
+
+  return new Date(date).toLocaleTimeString('es-BO', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+    timeZone: 'UTC'
+  });
+}
 </script>
 
 <template>
@@ -14,7 +35,15 @@ defineProps({
 
     <p>{{ event.description || 'Sin descripción disponible' }}</p>
 
-    <p><strong>Fecha:</strong> {{ event.starts_at || 'Sin fecha' }}</p>
+   <p>
+  <strong>Fecha:</strong>
+  {{ formatDate(event.starts_at) }}
+</p>
+
+<p>
+  <strong>Hora:</strong>
+  {{ formatTime(event.starts_at) }}
+</p>
 
     <p><strong>Lugar:</strong> {{ event.venue || 'Sin lugar' }}</p>
 
